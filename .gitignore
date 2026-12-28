@@ -3,16 +3,15 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
-.env
+env/
 
-# Jupyter temporary files
+# Jupyter
 .ipynb_checkpoints/
-
-# Local datasets (not included in this public project)
-data/
 
 # OS/editor files
 .DS_Store
 Thumbs.db
 .vscode/
-.idea/
+
+# Temporary outputs and logs
+*.log

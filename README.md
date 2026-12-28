@@ -1,35 +1,66 @@
 # Disease Classification Using Supervised and Unsupervised Learning
 
-**University coursework project | CSE422 - Machine Learning**
+**University coursework project | CSE422 Artificial Intelligence | Machine Learning focus**
 
-This project investigates whether numerical, demographic, and lifestyle-related patient features can classify records into three disease categories: **Type A, Type B, and Type C**. It was completed as part of a university Machine Learning course and applies supervised and unsupervised AI/ML techniques in Python.
+This project explores whether numerical and categorical patient-related features can classify records into three disease categories: **Type A, Type B, and Type C**. It was completed as part of a university AI course and applies supervised and unsupervised machine-learning techniques in Python.
 
-> **Important:** This is an academic machine-learning project, not a medical product. The models are not suitable for clinical diagnosis or treatment decisions.
+> **Academic-use disclaimer:** This project is an educational experiment. Its models are not validated medical tools and must not be used for diagnosis, screening, risk assessment, or treatment decisions.
 
-## Project overview
+## Project at a glance
 
-The dataset used for the coursework contains 1,800 records and nine columns: eight input features and one target (`Disease_Type`). The input features are:
+- **Task:** Three-class classification
+- **Dataset:** 1,800 records, 8 input features, and 1 target column
+- **Supervised models:** Logistic Regression, Decision Tree, and a Neural Network (TensorFlow/Keras)
+- **Unsupervised method:** K-Means clustering
+- **Evaluation:** Accuracy, macro precision/recall/F1, ROC-AUC, confusion matrices, bootstrap confidence intervals, Silhouette Score, ARI, and NMI
 
-| Type | Features |
-|---|---|
-| Numerical | `Age`, `BMI`, `Blood_Pressure`, `Cholesterol`, `Heart_Rate` |
-| Categorical | `Smoking_Habit`, `Physical_Activity_Level`, `Family_History` |
-| Target | `Disease_Type` (`Type A`, `Type B`, or `Type C`) |
+## Dataset
 
-The dataset has missing values in BMI, cholesterol, and smoking habit. The original dataset file is **not included** in this repository. See [Running the notebook](#running-the-notebook) for the expected CSV structure.
+The CSV is stored at [`data/disease_classification_dataset.csv`](data/disease_classification_dataset.csv).
 
-## What the project does
+| Column | Type | Description |
+|---|---|---|
+| `Age` | Numerical | Age value |
+| `BMI` | Numerical | Body mass index |
+| `Blood_Pressure` | Numerical | Blood pressure |
+| `Cholesterol` | Numerical | Cholesterol value |
+| `Heart_Rate` | Numerical | Heart rate |
+| `Smoking_Habit` | Categorical | Smoking category |
+| `Physical_Activity_Level` | Categorical | High, Moderate, or Low activity |
+| `Family_History` | Categorical | Yes/No |
+| `Disease_Type` | Target | Type A, Type B, or Type C |
 
-1. **Exploratory data analysis:** examines distributions, missing values, potential outliers, correlations, and relationships between features and disease labels.
-2. **Preprocessing:** uses a stratified 80/20 train-test split; imputes numerical values with the training median and categorical values with the training mode; standardizes numerical features; and one-hot encodes categorical features. Preprocessing is fitted on the training data before being applied to the test data.
-3. **Feature selection:** evaluates Mutual Information scores and compares subsets of 3, 5, 7, and all 9 processed features using five-fold cross-validation. All 9 features are retained for the final supervised models.
-4. **Supervised learning:** compares a majority-class baseline, Logistic Regression, Decision Tree, and a Neural Network built with TensorFlow/Keras. Logistic Regression and Decision Tree are evaluated in default and tuned configurations.
-5. **Unsupervised learning:** applies K-Means without using disease labels during fitting. PCA is used to visualize the clusters; ARI and NMI are calculated afterward to compare cluster assignments with the known labels.
-6. **Evaluation:** compares accuracy, macro precision, macro recall, macro F1-score, ROC-AUC, confusion matrices, and bootstrap confidence intervals.
+### Dataset checks
+
+| Check | Result |
+|---|---:|
+| Records | 1,800 |
+| Columns | 9 |
+| Duplicate rows | 0 |
+| Missing `BMI` values | 90 |
+| Missing `Cholesterol` values | 90 |
+| Missing `Smoking_Habit` values | 90 |
+| Type A records | 589 |
+| Type B records | 634 |
+| Type C records | 577 |
+
+There are five numerical input features and three categorical input features. The target is nearly balanced across the three classes.
+
+**Data provenance:** The accompanying project report does not identify the original source or label-generation process for this dataset. Do not interpret the records as verified clinical data. The dataset should only be redistributed publicly if its source terms, course rules, and contributor permissions allow it.
+
+## Methodology
+
+1. **Exploratory data analysis (EDA):** reviews feature distributions, missing values, potential outliers, correlations, and relationships between features and disease labels.
+2. **Train-test split:** uses a stratified 80/20 split with `random_state=42`, producing 1,440 training records and 360 test records.
+3. **Preprocessing:** imputes numerical values using the training median and categorical values using the training mode; standardizes numerical features and one-hot encodes categorical features. Preprocessing is fitted on the training partition and then applied to the test partition.
+4. **Feature selection:** examines Mutual Information scores and compares subsets of 3, 5, 7, and all 9 processed features using five-fold cross-validation. All 9 features are retained for the reported supervised-model comparison.
+5. **Supervised learning:** compares a majority-class baseline, Logistic Regression, Decision Tree, and a Neural Network implemented with TensorFlow/Keras. Logistic Regression and Decision Tree are evaluated in default and tuned configurations.
+6. **Unsupervised learning:** applies K-Means without disease labels during fitting. PCA is used for visualization; ARI and NMI are calculated afterward to compare cluster assignments with the known labels.
+7. **Evaluation:** reports accuracy, macro precision, macro recall, macro F1-score, ROC-AUC, confusion matrices, and bootstrap confidence intervals.
 
 ## Results
 
-The following values are taken from the accompanying project report. Precision, recall, F1, and ROC-AUC are macro-averaged.
+The following results are taken from the accompanying project report. Precision, recall, F1, and ROC-AUC are macro-averaged.
 
 | Model | Test accuracy | Macro F1 | Macro ROC-AUC |
 |---|---:|---:|---:|
@@ -42,52 +73,56 @@ The following values are taken from the accompanying project report. Precision, 
 
 The tuned Decision Tree was the strongest supervised model in the reported test-set comparison. Its 95% bootstrap confidence interval for accuracy was **0.333 to 0.436**, which includes the majority-class baseline accuracy of 0.353. Its advantage should therefore be interpreted cautiously.
 
-For K-Means, the selected number of clusters was **k = 2**. The training Silhouette Score was approximately **0.123**; test-set external evaluation gave an **Adjusted Rand Index (ARI) of 0.003** and **Normalized Mutual Information (NMI) of 0.0058**. These results indicate that the discovered clusters had very little agreement with the disease categories.
+For K-Means, the selected number of clusters was **k = 2**. The training Silhouette Score was approximately **0.123**. Test-set external evaluation produced an **Adjusted Rand Index (ARI) of 0.003** and **Normalized Mutual Information (NMI) of 0.0058**, indicating very little agreement between the discovered clusters and the disease categories.
 
-**Main takeaway:** the available features provided limited predictive information for distinguishing the three disease labels. The findings are specific to this dataset and do not establish medical causes or relationships.
+**Main finding:** the available features provided limited predictive information for distinguishing the three disease labels. These results apply only to this dataset and do not establish medical causes or relationships.
 
 ## Repository structure
 
 ```text
 cse422-disease-classification/
-├── README.md
-├── requirements.txt
-├── .gitignore
+├── data/
+│   └── disease_classification_dataset.csv
 ├── notebooks/
 │   └── Disease_Classification_CSE422.ipynb
-└── report/
-    └── Project_Report_Public.pdf
+├── report/
+│   └── Project_Report_Public.pdf
+├── .gitignore
+├── README.md
+└── requirements.txt
 ```
 
-## Running the notebook
+## Getting started
 
-The notebook was prepared for **Google Colab** and uses `google.colab.files.upload()` to select the dataset CSV.
+### Option 1: Run in Google Colab
 
-1. Open `notebooks/Disease_Classification_CSE422.ipynb` in Google Colab.
-2. Upload the CSV file when the dataset-loading cell prompts you.
-3. Run the notebook from the first cell in order.
+1. Open the notebook: [`notebooks/Disease_Classification_CSE422.ipynb`](notebooks/Disease_Classification_CSE422.ipynb).
+2. Open it in Google Colab.
+3. Run the cells from top to bottom.
+4. The notebook will use the dataset if it is available in the expected folder. Otherwise, it will prompt you to upload the CSV.
 
-The CSV must contain these exact column names:
+### Option 2: Run locally
 
-```text
-Age, BMI, Blood_Pressure, Cholesterol, Heart_Rate,
-Smoking_Habit, Physical_Activity_Level, Family_History, Disease_Type
+You need Python 3.10 or later.
+
+```bash
+git clone https://github.com/Azad00s/cse422-disease-classification.git
+cd cse422-disease-classification
+pip install -r requirements.txt
+jupyter notebook
 ```
 
-The target column should contain the three labels `Type A`, `Type B`, and `Type C`. The dataset is not stored in this repository; only use or publish a dataset when you have permission to do so.
+Then open `notebooks/Disease_Classification_CSE422.ipynb` and run the cells in order. Keep the CSV in the `data/` folder; the notebook checks common repository-relative paths before offering the Google Colab upload fallback.
 
-### Python packages
+## Project files
 
-The notebook uses Python libraries listed in [`requirements.txt`](requirements.txt). Google Colab already provides many common scientific Python packages; the notebook's upload cell specifically requires the Colab environment.
-
-## Files
-
-- **Notebook:** the end-to-end analysis, preprocessing, training, evaluation, and visualizations.
-- **Project report:** an eight-page report documenting the methodology, tables, figures, results, discussion, and references. The public copy keeps the authors' names and omits student ID numbers.
+- **Notebook:** end-to-end analysis, preprocessing, model training, evaluation, and visualizations.
+- **Dataset:** CSV used by the notebook.
+- **Project report:** eight-page report documenting the methodology, tables, figures, results, discussion, and references. The public copy retains the authors' names and omits student ID numbers.
 
 ## Course context and authors
 
-Completed as a university coursework project for **CSE422 - Machine Learning**.
+This project was completed as university coursework for **CSE422**, with a focus on artificial intelligence and machine learning.
 
 **Authors listed in the project report:**
 - Afifa Tanjeem Adiba
@@ -95,11 +130,12 @@ Completed as a university coursework project for **CSE422 - Machine Learning**.
 
 ## Limitations and responsible use
 
-- The dataset is not included, and its provenance and disease-label generation process are not established by this analysis.
-- The reported model scores are modest; the best model's confidence interval overlaps the majority baseline.
-- The Neural Network was not tuned in the reported comparison, and its training may vary between runs.
+- The original dataset source and the method used to generate the disease labels are not established in the report.
+- The reported model scores are modest; the best model's confidence interval overlaps the majority-class baseline.
+- The Neural Network was not tuned in the reported comparison, and training may vary between runs.
 - Feature importance and model coefficients are predictive-model outputs, not evidence of medical causation.
-- The project must not be used for clinical diagnosis, risk assessment, or treatment decisions.
+- The models are not suitable for clinical diagnosis or treatment decisions.
+- Confirm that public redistribution of the dataset and report is permitted by the relevant source terms, course rules, and all project contributors.
 
 ## License
 

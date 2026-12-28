@@ -1,7 +1,16 @@
+# Core data and visualization libraries
 numpy
 pandas
 matplotlib
 seaborn
 scipy
+
+# Machine-learning models and evaluation
 scikit-learn>=1.2
+
+# Neural-network model used in the notebook
 tensorflow
+
+# Notebook environment for local execution
+jupyter
+ipykernel
