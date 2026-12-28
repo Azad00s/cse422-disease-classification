@@ -77,6 +77,36 @@ For K-Means, the selected number of clusters was **k = 2**. The training Silhoue
 
 **Main finding:** the available features provided limited predictive information for distinguishing the three disease labels. These results apply only to this dataset and do not establish medical causes or relationships.
 
+## Selected visualizations
+
+The following figures are included from the executed project notebook. They summarize the exploratory analysis and the reported model evaluation.
+
+### Numerical feature relationships
+
+![Correlation heatmap of numerical input features](assets/correlation-heatmap.png)
+
+### Supervised model comparison
+
+![Test-set comparison of supervised machine-learning models](assets/model-comparison.png)
+
+### Confusion matrices
+
+![Confusion matrices for the evaluated supervised models](assets/confusion-matrices.png)
+
+### ROC analysis
+
+![Macro-average ROC curves for the supervised models](assets/macro-roc-curves.png)
+
+### Tuned Decision Tree feature importance
+
+![Feature importance scores from the tuned Decision Tree](assets/decision-tree-feature-importance.png)
+
+### K-Means clustering visualization
+
+![K-Means training clusters projected onto the first two principal components](assets/kmeans-pca.png)
+
+*These figures are visual summaries of this academic experiment. They do not establish clinical relationships or diagnostic performance.*
+
 ## Repository structure
 
 ```text
